@@ -1,0 +1,26 @@
+name: Keep demo warm
+
+# Render's free web service sleeps after 15 minutes without traffic, and the first
+# request afterwards takes about a minute. Pinging the liveness endpoint (it does not
+# touch the database) every 10 minutes keeps the hosted demo responsive.
+#
+# GitHub cron is best-effort and can run late, so an occasional cold start is still
+# possible. Remove this workflow if the demo is taken down.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    name: Ping API liveness
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: GET /actuator/health/liveness
+        run: |
+          curl --fail --silent --show-error --max-time 90 --retry 2 --retry-delay 15 \
+            https://libraflow-api-eux9.onrender.com/actuator/health/liveness
