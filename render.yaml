@@ -1,9 +1,10 @@
 # Render Blueprint — deploys the Spring Boot API as a Docker web service.
 # Docs: https://render.com/docs/blueprint-spec
 #
-# The database is NOT defined here: Render's free managed DB is Postgres-only,
-# so use an external MySQL (e.g. Aiven free tier) and paste its connection
-# details into the DB_* env vars. The frontend deploys to Vercel and proxies
+# The database is NOT defined here: Render's free managed DB is Postgres-only
+# (and expires after 30 days), so use an external MySQL-compatible database such
+# as TiDB Cloud Starter (free) and paste its connection details into the DB_*
+# env vars. The frontend deploys to Vercel and proxies
 # /api, /oauth2 and /login/oauth2 to this service. See docs/DEPLOYMENT.md.
 
 services:
@@ -20,7 +21,7 @@ services:
     autoDeploy: true
     envVars:
       # ── Secrets: set in the Render dashboard (never committed) ──
-      - key: DB_URL              # jdbc:mysql://<host>:<port>/<db>?sslMode=REQUIRED
+      - key: DB_URL              # jdbc:mysql://<host>:4000/library_db?sslMode=REQUIRED
         sync: false
       - key: DB_USERNAME
         sync: false

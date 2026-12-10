@@ -2,11 +2,11 @@
 
 Two supported paths:
 
-- **A. Free hosted demo** — Aiven (MySQL) + Render (API, Docker) + Vercel (web). ~20 minutes, $0.
+- **A. Free hosted demo** — TiDB Cloud Starter (MySQL-compatible) + Render (API, Docker) + Vercel (web). ~20 minutes, $0, no credit card.
 - **B. Any single VM** — `docker compose up -d --build` behind a TLS reverse proxy.
 
 ```
-Browser ──HTTPS──► Next.js (Vercel)  ──/api/*, /oauth2/*, /login/oauth2/*──►  Spring Boot (Render) ──► MySQL (Aiven)
+Browser ──HTTPS──► Next.js (Vercel)  ──/api/*, /oauth2/*, /login/oauth2/*──►  Spring Boot (Render) ──► MySQL (TiDB Cloud)
                    same-origin proxy                                           readiness: /actuator/health/readiness
 ```
 
@@ -18,11 +18,22 @@ OAuth paths to the backend, so the HttpOnly refresh-token cookie is first-party
 
 ## A. Free hosted demo
 
-### 1. Database — Aiven for MySQL
-1. Create a free **MySQL** service at <https://aiven.io>.
-2. From *Connection information*, build the JDBC URL:
-   `jdbc:mysql://<host>:<port>/defaultdb?sslMode=REQUIRED`
-3. Keep the user (`avnadmin`) and password for step 2. Flyway creates the schema on first boot.
+### 1. Database — TiDB Cloud Starter
+Aiven retired its free MySQL tier, so the free option is
+[TiDB Cloud Starter](https://tidbcloud.com): MySQL-compatible, 5 GiB row storage and
+50M request units per month, no credit card.
+
+1. Create a **Starter** instance (MySQL-compatible) and open *Connect → General* to get the
+   host, port (`4000`), user and password. The user has a prefix, e.g. `3xYz1AbC.root`.
+2. Create the database once (SQL Editor): `CREATE DATABASE library_db;`
+3. Build the JDBC URL: `jdbc:mysql://<host>:4000/library_db?sslMode=REQUIRED`
+4. Keep the user and password for step 2. Flyway creates the schema on first boot.
+
+> Verified locally against TiDB v8.5.1: all six Flyway migrations apply, Hibernate
+> `validate` passes, and 8 concurrent requests for the last copy of a book give 1 success
+> and 7 rejections (optimistic locking). Older TiDB (v7.5 and below) lacks
+> `information_schema.KEYWORDS`, which Hibernate needs; TiDB Cloud runs a newer version.
+> If the free quota is exhausted, new connections are refused until it resets next month.
 
 ### 2. API — Render (Blueprint)
 1. Render → **New → Blueprint** → select this repo. It reads [`render.yaml`](../render.yaml).
@@ -40,6 +51,9 @@ OAuth paths to the backend, so the HttpOnly refresh-token cookie is first-party
 4. Note the API URL, e.g. `https://libraflow-api.onrender.com`.
 
 > Free Render services sleep after ~15 min idle; the first request takes ~1 min to wake.
+> To keep the demo warm, point a free pinger (UptimeRobot, cron-job.org) at
+> `https://<api>.onrender.com/actuator/health/liveness` every 10 minutes. That uses roughly 720 of
+> the 750 free instance hours per month, so run only one always-on free service per workspace.
 
 ### 3. Web — Vercel
 1. Vercel → **Add New → Project** → this repo, **Root Directory: `frontend`**.
@@ -104,4 +118,6 @@ compose network.
 | `502` / `ECONNREFUSED` from `/api/*` on Vercel | `BACKEND_API_URL` missing at build time → redeploy after setting it; or Render is cold-starting |
 | Google: `redirect_uri_mismatch` | Redirect URI in Google Console ≠ `GOOGLE_REDIRECT_URI` (must be the frontend origin) |
 | `429 Too Many Requests` on login | Rate limiter — wait for `Retry-After` seconds |
-| Render deploy never goes live | Readiness failing → check `DB_URL` (`sslMode=REQUIRED`) and DB credentials in logs |
+| Render deploy never goes live | Readiness failing → check `DB_URL` (`sslMode=REQUIRED`, port `4000`), the prefixed TiDB username, and the logs |
+| `Access denied` / `Unknown database` | The user must include TiDB's prefix (`xxxx.root`), and `library_db` must exist (`CREATE DATABASE library_db;`) |
+| First request after idle fails or hangs | Render cold start (~1 min) and/or TiDB waking from idle; retry once |

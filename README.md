@@ -33,7 +33,7 @@ healthcheck, with demo data seeded.
 
 Only Docker is required. Optional overrides: `cp .env.example .env`.
 
-**Deploying for free** (Aiven MySQL + Render API + Vercel web): see
+**Deploying for free** (TiDB Cloud MySQL + Render API + Vercel web): see
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ---
