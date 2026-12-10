@@ -14,6 +14,19 @@ Docker stack. Spring Boot 3 + MySQL on the back, Next.js 16 + TypeScript on the 
 
 ---
 
+## 🌐 Live demo
+
+| | |
+|---|---|
+| App | https://library-management-system-46sl.vercel.app |
+| API docs (Swagger) | https://libraflow-api-eux9.onrender.com/swagger-ui.html |
+
+Hosted free: Vercel (Next.js) → Render (Spring Boot) → TiDB Cloud (MySQL). The API sleeps
+after 15 minutes idle, so the first request can take about a minute to wake it.
+Demo logins are available on request; to try it with the logins below, run it locally.
+
+---
+
 ## 🚀 Run it (one command)
 
 ```bash
