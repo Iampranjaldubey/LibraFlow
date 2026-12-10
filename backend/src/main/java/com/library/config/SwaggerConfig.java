@@ -22,11 +22,11 @@ public class SwaggerConfig {
                 // Use a relative server URL so Swagger UI always sends requests to the
                 // same origin it was loaded from.  This means:
                 //   • localhost:8080  → requests go to http://localhost:8080
-                //   • Railway (https) → requests go to https://…railway.app
+                //   • Render (https)  → requests go to https://…onrender.com
                 // No hardcoded scheme or host, so Mixed Content errors are impossible.
                 .addServersItem(new Server()
                         .url("/")
-                        .description("Current host (works on localhost and Railway)"))
+                        .description("Current host (works on localhost and Render)"))
                 .info(new Info()
                         .title("Library Management System API")
                         .description("""
