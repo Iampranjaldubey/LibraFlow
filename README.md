@@ -20,10 +20,12 @@ Docker stack. Spring Boot 3 + MySQL on the back, Next.js 16 + TypeScript on the 
 |---|---|
 | App | https://library-management-system-46sl.vercel.app |
 | API docs (Swagger) | https://libraflow-api-eux9.onrender.com/swagger-ui.html |
+| Visitor login (read-only) | `visitor@libraflow.dev` / `LibraFlowDemo#2026` |
 
 Hosted free: Vercel (Next.js) → Render (Spring Boot) → TiDB Cloud (MySQL). The API sleeps
 after 15 minutes idle, so the first request can take about a minute to wake it.
-Demo logins are available on request; to try it with the logins below, run it locally.
+The visitor account has the member role: it can browse the catalogue but cannot change
+data. To try the admin and librarian roles, run it locally with the logins below.
 
 ---
 
