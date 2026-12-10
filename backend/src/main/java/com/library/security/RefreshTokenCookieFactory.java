@@ -13,7 +13,7 @@ import java.time.Duration;
  *
  * <p>Attributes are configurable so the same code works across environments:
  * <ul>
- *   <li><b>Production (cross-site Vercel → Railway):</b> {@code SameSite=None} + {@code Secure=true}.</li>
+ *   <li><b>Production (same-origin via the Next.js proxy over HTTPS):</b> {@code SameSite=Lax} + {@code Secure=true}.</li>
  *   <li><b>Local dev (same-origin via the Next.js proxy over http):</b> {@code SameSite=Lax} + {@code Secure=false}.</li>
  * </ul>
  * The cookie is scoped to {@code /api/v1/auth} so it's only ever sent to the
@@ -28,7 +28,7 @@ public class RefreshTokenCookieFactory {
     @Value("${app.auth.refresh-cookie.secure:true}")
     private boolean secure;
 
-    @Value("${app.auth.refresh-cookie.same-site:None}")
+    @Value("${app.auth.refresh-cookie.same-site:Lax}")
     private String sameSite;
 
     @Value("${app.auth.refresh-cookie.path:/api/v1/auth}")

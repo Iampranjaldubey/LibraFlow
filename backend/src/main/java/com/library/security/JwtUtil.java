@@ -3,6 +3,7 @@ package com.library.security;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -23,6 +24,21 @@ public class JwtUtil {
 
     @Value("${app.jwt.expiration-ms}")
     private long jwtExpirationMs;
+
+    @Value("${app.auth.refresh-cookie.secure:true}")
+    private boolean httpsDeployment;
+
+    /** Throwaway key committed in docker-compose.yml / test profiles. Public, so never valid over HTTPS. */
+    static final String PUBLIC_DEV_SECRET =
+            "dGhpc2lzYXZlcnlzdHJvbmdzZWNyZXRrZXlmb3JsaWJyYXJ5bWFuYWdlbWVudHN5c3RlbTIwMjQ=";
+
+    @PostConstruct
+    void rejectPublicDevSecretInProduction() {
+        if (httpsDeployment && PUBLIC_DEV_SECRET.equals(jwtSecret)) {
+            throw new IllegalStateException(
+                    "JWT_SECRET is the public development key. Set a random one: openssl rand -base64 48");
+        }
+    }
 
     // ── Token generation ──────────────────────────────────────────────────────
     public String generateToken(UserDetails userDetails) {
