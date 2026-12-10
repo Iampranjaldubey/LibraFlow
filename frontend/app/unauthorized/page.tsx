@@ -64,7 +64,7 @@ export default function UnauthorizedPage() {
               transition={{ delay: 0.3 }}
               className="text-sm text-muted-foreground leading-relaxed"
             >
-              You don't have permission to access this page. Your current role doesn't include the
+              You don&apos;t have permission to access this page. Your current role doesn&apos;t include the
               required permissions for this action.
             </motion.p>
           </div>
