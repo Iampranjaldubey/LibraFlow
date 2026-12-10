@@ -17,7 +17,7 @@ import type { useReturnForm } from "@/hooks/use-return-form"
 // ─── Props ────────────────────────────────────────────────────────────────────
 
 type ReturnFormState = ReturnType<typeof useReturnForm>
-interface ReturnBookFormProps extends ReturnFormState {}
+type ReturnBookFormProps = ReturnFormState
 
 // ─── Stat pill ────────────────────────────────────────────────────────────────
 

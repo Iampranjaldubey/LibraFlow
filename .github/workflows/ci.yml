@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, resume-prep]
+    branches: [main, production-ready]
   pull_request:
     branches: [main]
 
@@ -70,6 +70,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
 
       - name: Type-check
         run: pnpm type-check

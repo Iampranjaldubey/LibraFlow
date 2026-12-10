@@ -188,7 +188,7 @@ export function CommandPalette() {
 
           <CommandList className="max-h-[300px] overflow-y-auto">
             <CommandEmpty className="py-6 text-center text-sm text-muted-foreground">
-              No results found for "{search}"
+              No results found for &ldquo;{search}&rdquo;
             </CommandEmpty>
 
             <motion.div

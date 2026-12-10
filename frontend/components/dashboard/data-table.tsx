@@ -319,7 +319,7 @@ export function DataTable({ books, onRefresh }: DataTableProps) {
             <AlertDialogTitle className="text-foreground">Delete book?</AlertDialogTitle>
             <AlertDialogDescription className="text-muted-foreground">
               This will permanently remove{" "}
-              <span className="font-medium text-foreground">"{deleteBook?.title}"</span> from the
+              <span className="font-medium text-foreground">&ldquo;{deleteBook?.title}&rdquo;</span> from the
               catalogue. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>

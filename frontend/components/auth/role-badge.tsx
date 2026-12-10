@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 import { getRoleDisplayName, getRoleBadgeColor } from "@/lib/permissions"
 import type { Role } from "@/lib/auth"
 import { Shield, ShieldCheck, User } from "lucide-react"
+import { useAuth } from "@/context/auth-context"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -68,7 +69,6 @@ export function RoleBadge({ role, size = "md", showIcon = false, className }: Ro
  * Display current user's role badge
  */
 export function CurrentUserRoleBadge({ size, showIcon, className }: Omit<RoleBadgeProps, "role">) {
-  const { useAuth } = require("@/context/auth-context")
   const { user } = useAuth()
 
   if (!user?.role) return null
